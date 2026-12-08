@@ -40,4 +40,4 @@ A policy assessment must verify what review history was available at decision ti
 
 ## Project materials
 
-- [Analysis notebook](hotel_booking_cancellation_risk_EN.ipynb)
+- [English notebook overview](hotel_booking_cancellation_risk_EN.ipynb)
