@@ -1,6 +1,6 @@
 # Прогнозирование отмены бронирований отелей
 
-[English version](README.md) · [**Открыть тетрадку**](hotel_booking_cancellation_risk_RU.ipynb)
+[English version](README.md) · [**Открыть полный анализ**](hotel_booking_cancellation_risk_RU.ipynb)
 
 ## Исходная задача
 

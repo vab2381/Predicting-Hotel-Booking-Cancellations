@@ -1,6 +1,6 @@
 # Predicting Hotel Booking Cancellations
 
-[Русская версия](README_RU.md) · [**Open the notebook**](hotel_booking_cancellation_risk_EN.ipynb)
+[Русская версия](README_RU.md) · [**Full analysis in Russian**](hotel_booking_cancellation_risk_RU.ipynb) · [English notebook overview](hotel_booking_cancellation_risk_EN.ipynb)
 
 ## Business objective
 
