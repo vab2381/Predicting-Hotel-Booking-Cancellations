@@ -1,10 +1,24 @@
 # Predicting Hotel Booking Cancellations
 
-[Русская версия](README_RU.md) · [**Full analysis in Russian**](hotel_booking_cancellation_risk_RU.ipynb) · [English notebook overview](hotel_booking_cancellation_risk_EN.ipynb)
+[Русская версия](README_RU.md) · [Russian notebook](hotel_booking_cancellation_risk_RU.ipynb) · [English notebook](hotel_booking_cancellation_risk_EN.ipynb)
 
 ## Business objective
 
 The project identifies bookings at high risk of cancellation and evaluates a scenario in which released rooms can be offered to other guests. The decision rule accounts for the cost of canceling bookings that would otherwise be honored. The simulation checks three conditions: a **cancellation rate no higher than 10%**, an **occupancy decline of no more than 8%**, and **relative incremental revenue of at least 50%**.
+
+## Machine learning task
+
+This is binary booking classification. The model estimates cancellation probability, and the operating threshold is selected separately using the revenue simulation.
+
+## Data and evaluation design
+
+The PostgreSQL sources contain **35,341 booking rows** and **25,177 reviews**. Technical booking duplicates and unusual guest counts were investigated before modeling. Features describe booking terms, customer behavior, and available review history. A review for the current booking can reveal whether the guest stayed, so review timing received explicit attention. The prepared rows are divided chronologically into **60% training, 20% calibration, and 20% test**.
+
+## Experiments
+
+1. **Classifier comparison.** CatBoost, LightGBM, and XGBoost with TF-IDF were compared with a separate CatBoost raw-text variant. Temporal cross-validation and Optuna tuning guided model selection.
+2. **Probability calibration.** The selected XGBoost's raw probabilities were compared with sigmoid and isotonic calibration. The latter showed the stronger recorded probability results.
+3. **Decision threshold.** The calibration split was used to compare thresholds by modeled incremental revenue. The 0.40 rule was then applied to the test set. The confusion matrix feeds the occupancy and revenue formulas under the scenario assumptions.
 
 ## Simulated results
 
@@ -22,16 +36,6 @@ The notebooks include original saved results. Selected outputs that expose indiv
 
 ![Confusion matrix on the test sample](results.png)
 
-## Data and evaluation design
-
-The PostgreSQL sources contain **35,341 booking rows** and **25,177 reviews**. Technical booking duplicates and unusual guest counts were investigated before modeling. Features describe booking terms, customer behavior, and available review history. A review for the current booking can reveal whether the guest stayed, so review timing received explicit attention. The prepared rows are divided chronologically into **60% training, 20% calibration, and 20% test**.
-
-## Experiments
-
-1. **Classifier comparison.** CatBoost, LightGBM, and XGBoost with TF-IDF were compared with a separate CatBoost raw-text variant. Temporal cross-validation and Optuna tuning guided model selection.
-2. **Probability calibration.** The selected XGBoost's raw probabilities were compared with sigmoid and isotonic calibration. The latter showed the stronger recorded probability results.
-3. **Decision threshold.** The calibration split was used to compare thresholds by modeled incremental revenue. The 0.40 rule was then applied to the test set. The confusion matrix feeds the occupancy and revenue formulas under the scenario assumptions.
-
 ## Interpretation
 
 A policy assessment must verify what review history was available at decision time and how sensitive results are to the chance of reselling a released room. This determines the cost of incorrectly flagging a guest who would have arrived. Source datasets and real connection settings are excluded.
@@ -40,4 +44,4 @@ A policy assessment must verify what review history was available at decision ti
 
 ## Project materials
 
-- [English notebook overview](hotel_booking_cancellation_risk_EN.ipynb)
+- [English notebook](hotel_booking_cancellation_risk_EN.ipynb)
