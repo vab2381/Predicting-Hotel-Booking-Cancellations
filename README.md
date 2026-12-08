@@ -1,6 +1,6 @@
-# Hotel Booking Cancellation Risk
+# Predicting Hotel Booking Cancellations
 
-[Русская версия](README_RU.md)
+[Русская версия](README_RU.md) · [**Open the notebook**](hotel_booking_cancellation_risk_EN.ipynb)
 
 ## Business objective
 
@@ -17,6 +17,10 @@ The selected classifier combines **XGBoost with TF-IDF**, isotonic calibration, 
 | Relative modeled revenue increase | — | **66.49%** |
 
 The historical test simulation met all three conditions. The modeled cancellation rate was 4.32% against a 10% cap, occupancy rose by 21.27 percentage points against a maximum allowed decline of 8%, and modeled incremental revenue was 66.49% against a 50% target. The occupancy formula assumes that every correctly predicted cancellation frees a room that is resold and that falsely flagged bookings still result in a stay.
+
+The notebooks include original saved results. Selected outputs that expose individual records or private environment details are omitted.
+
+![Confusion matrix on the test sample](results.png)
 
 ## Data and evaluation design
 
@@ -37,5 +41,3 @@ A policy assessment must verify what review history was available at decision ti
 ## Project materials
 
 - [Analysis notebook](hotel_booking_cancellation_risk_EN.ipynb)
-
-Public notebooks contain the calculation code. Summary results are reported above. Saved outputs and attachments are omitted from these copies.
